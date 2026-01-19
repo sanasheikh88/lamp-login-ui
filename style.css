@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #0b1a14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ===== LAMP ===== */
+.lamp {
+  position: relative;
+}
+
+.shade {
+  width: 160px;
+  height: 100px;
+  background: #4f8f6a;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.light {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 50px;
+  background: radial-gradient(circle, #caffea 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stand {
+  width: 6px;
+  height: 120px;
+  background: #eee;
+  margin: auto;
+}
+
+.base {
+  width: 120px;
+  height: 30px;
+  background: #eee;
+  border-radius: 0 0 60px 60px;
+  margin: auto;
+}
+
+.rope {
+  position: absolute;
+  left: 10px;
+  top: 95px;
+  width: 4px;
+  height: 90px;
+  background: #eee;
+  cursor: pointer;
+}
+
+/* LAMP ON */
+.lamp.on .light {
+  opacity: 1;
+  filter: blur(4px);
+}
+
+/* ===== LOGIN CARD ===== */
+.login-card {
+  width: 320px;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(15, 30, 22, 0.95);
+  transition: 0.4s;
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+/* ONLY when lamp ON */
+.lamp.on + .login-card {
+  opacity: 1;
+  box-shadow: 0 0 35px rgba(120, 255, 190, 0.9);
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #9fffc4;
+  margin-bottom: 20px;
+}
+
+.login-card label {
+  color: #bfffe0;
+  font-size: 14px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 16px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #5fd19a;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #7dffc0;
+}
+
+.forgot {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #9fffc4;
+}
